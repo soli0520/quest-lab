@@ -6,6 +6,7 @@
  */
 
 import { defineComponents } from '@iwsdk/core';
+import { AgentState } from './agent/state.js';
 import { blockComponents } from './blocks/index.js';
 
-export default defineComponents([...blockComponents]);
+export default defineComponents([...blockComponents, AgentState]);
