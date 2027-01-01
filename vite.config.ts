@@ -7,9 +7,10 @@
 
 import { iwsdkDev } from '@iwsdk/vite-plugin-dev';
 import { defineConfig } from 'vite';
+import { aiBridge } from './server/ai-bridge.js';
 
 export default defineConfig({
-  plugins: [iwsdkDev({
+  plugins: [aiBridge(), iwsdkDev({
       bundle: {
         fonts: ['inter'],
         exclude: ['camera', 'environmentRaycast', 'gaze', 'layers', 'sceneUnderstanding'],

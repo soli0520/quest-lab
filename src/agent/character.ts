@@ -20,6 +20,8 @@ const glow = (color: string, k = 1) => new MeshStandardMaterial({ color, emissiv
 export class Character {
   readonly root = new Group();
   phase: Phase = 'idle';
+  /** 얼어붙으면 모든 몸짓을 멈춘다. */
+  frozen = false;
   /** 망치가 닿는 순간 불린다. */
   onHit: () => void = () => {};
 
@@ -210,6 +212,7 @@ export class Character {
 
   /** viewer: 플레이어 머리의 월드 위치. */
   update(delta: number, viewer: Vector3): void {
+    if (this.frozen) return;
     const dt = Math.min(delta, 0.1);
     const before = this.inPhase;
     this.t += dt;

@@ -1,12 +1,36 @@
 # 테스트 기록
 
+## 2027-01-02: "말 그대로 소원" 첫 버전
+
+모루에게 소원을 빌어 목표를 이루는 퍼즐. AI는 물건과 규칙을 정하고, 물리와 승패는 게임이 계산한다.
+
+- 화면: 기본 주소는 소원 게임, `?scene=studio` NPC 작업실, `?scene=lab` 기능 테스트 방.
+- AI 설정: 서버를 켠 PC에서 `https://localhost:8081/setup`. Claude, OpenAI, Gemini 지원. 키는 PC의 `~/.quest-lab/ai-settings.json` 에만 저장한다. 키가 없거나 GitHub Pages에서 열면 대본 모드.
+- 요금: `src/wish/cost.ts` 의 공식 표준 요금(2027-01-02 확인)으로 계산한다. 시간 초과로 끊긴 요청은 계산에 빠질 수 있으므로 정확한 청구액은 각 회사의 콘솔에서 확인한다.
+
+| 검사 | 결과 |
+|---|---|
+| `tests/wish.py` 대본 모드로 두 스테이지 클리어와 실패 | 통과 |
+| `tests/wish.py <폴더> live` 가짜 AI 연결, 영수증 | 통과 |
+| `tests/bridge.py` 세 회사의 응답 형식, 요금, 한도, 접근 차단(가짜 서버 `tests/fake_ai.py`) | 통과 |
+| 배포용 빌드에 서버 코드와 키 관련 코드가 없음 | 통과 |
+
+**아직 확인하지 않은 것**
+
+- [ ] 진짜 API 키로 부르기: 세 회사 모두 문서를 보고 만들었고 가짜 서버로만 시험했다
+- [ ] AI가 내는 소원 해석이 재미있고 공정한가, 응답이 몇 초 걸리는가
+- [ ] Quest 3에서 한국어 음성 인식, 글자 크기, 버튼 높이, FPS
+- [ ] 발판에 올라설 때(시점이 90cm 높아짐) 어지럽지 않은가
+
+가짜 서버로 검사하기: `python3 tests/fake_ai.py 9911` 을 켜고, `WISH_SETTINGS_FILE=/tmp/wish.json WISH_ANTHROPIC_URL=http://127.0.0.1:9911 WISH_OPENAI_URL=http://127.0.0.1:9911 WISH_GOOGLE_URL=http://127.0.0.1:9911` 을 붙여 개발 서버를 켠다.
+
 ## 2027-01-02: NPC 작업실 첫 버전 (`npc-agent` 브랜치)
 
 질문하면 NPC "모루"가 듣고, 고민하고, 책을 찾아보고, 망치로 만들어 건네준다.
 **대사와 결과물은 정해진 대본(`src/agent/brain.ts`)이며 아직 실제 AI가 아니다. 실제 Quest 3에서도 아직 확인하지 않음.**
 
-- 기본 주소는 NPC 작업실, `?scene=lab` 을 붙이면 기존 기능 테스트 방.
-- 에뮬레이터 검사 `python3 tests/agent.py` 13개 통과. 음성은 가짜 인식기로 흐름만 확인했다.
+- 당시에는 기본 주소가 NPC 작업실이었다.
+- 에뮬레이터 검사 `python3 tests/agent.py` 13개 통과(지금은 `?scene=studio` 화면에서 실행해야 한다). 음성은 가짜 인식기로 흐름만 확인했다.
 - 프로덕션 빌드를 실제 Chromium에서 열어 두 화면 모두 오류 없음. `iwsdk-blocks verify` 의 마지막 모의 실행은 아래 기록처럼 계속 실패한다(FinalizationRegistry).
 - 실행 중 코드 추가 시험(개발 서버): **새 파일**을 만들어 불러오면 VR이 유지되고 물건과 누르기 기능이 바로 생겼다. **기존 파일**을 고치면 페이지가 새로고침되어 VR이 꺼졌다.
 - 클라우드 환경에서만: `package.json` 의 overrides에 `playwright`, `playwright-core` 를 1.63.0으로 고정해야 설치된 브라우저로 에뮬레이터가 켜진다(커밋하지 않음).

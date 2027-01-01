@@ -46,3 +46,6 @@ pids/
 
 # Python test cache
 __pycache__/
+
+# 검사용 임시 파일
+tests/.wish-cmd.mjs

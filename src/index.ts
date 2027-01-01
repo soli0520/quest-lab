@@ -9,18 +9,22 @@ import { World } from '@iwsdk/core';
 import projectOptions from 'virtual:iwsdk-project';
 import { voiceSupported } from './agent/voice.js';
 import { registerBlocks } from './blocks/index.js';
-import { setupStudio } from './agent/studio.js';
+import { setupWishGame } from './wish/game.js';
 
 World.create(
   document.getElementById('scene-container') as HTMLDivElement,
   projectOptions,
 ).then((world) => {
   registerBlocks(world);
-  // 기본은 NPC 작업실. ?scene=lab 을 붙이면 여섯 가지 기능 테스트 방이 열린다.
-  if (new URLSearchParams(location.search).get('scene') === 'lab') {
+  // 기본은 소원 게임. ?scene=studio 는 NPC 작업실, ?scene=lab 은 여섯 가지 기능 테스트 방.
+  const scene = new URLSearchParams(location.search).get('scene');
+  if (scene === 'lab') {
     void import('./game.js').then(({ setupGame }) => setupGame(world));
+  } else if (scene === 'studio') {
+    void import('./agent/studio.js').then(({ setupStudio }) => setupStudio(world));
+    setupMicButton();
   } else {
-    setupStudio(world);
+    setupWishForm(world);
     setupMicButton();
   }
   setupEnterButton(world);
@@ -43,6 +47,23 @@ async function setupEnterButton(world: World): Promise<void> {
   };
   world.renderer.xr.addEventListener('sessionstart', () => inXR(true));
   world.renderer.xr.addEventListener('sessionend', () => inXR(false));
+}
+
+/** 헤드셋 없이 PC 화면에서도 글자로 소원을 빌고 요금을 볼 수 있다. */
+function setupWishForm(world: World): void {
+  const form = document.getElementById('wish-form') as HTMLFormElement;
+  const input = document.getElementById('wish-text') as HTMLInputElement;
+  const cost = document.getElementById('cost')!;
+  form.hidden = false;
+  const game = setupWishGame(world, (line) => (cost.textContent = line));
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const kind = (e.submitter as HTMLButtonElement | null)?.value === 'question' ? 'question' : 'wish';
+    game.say(kind, input.value);
+    input.value = '';
+  });
+  world.renderer.xr.addEventListener('sessionstart', () => (form.hidden = true));
+  world.renderer.xr.addEventListener('sessionend', () => (form.hidden = false));
 }
 
 /** VR 안에서는 권한 창이 번거로우므로, 들어가기 전에 마이크를 허용받는다. */
