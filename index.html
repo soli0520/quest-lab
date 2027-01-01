@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, shrink-to-fit=no"
+    />
+    <link rel="icon" href="data:," />
+    <title>Quest Lab</title>
+    <style>
+      #enter { position: fixed; left: 50%; bottom: 8vh; transform: translateX(-50%); z-index: 10;
+        padding: 20px 44px; border: 0; border-radius: 14px; background: #2f8cff; color: #fff;
+        font: 700 24px/1.3 system-ui, sans-serif; cursor: pointer; }
+      #enter:disabled { background: #465063; cursor: default; }
+      #enter[hidden] { display: none; }
+    </style>
+  </head>
+  <body style="margin: 0">
+    <div id="scene-container"></div>
+    <button id="enter" type="button" disabled>불러오는 중</button>
+    <script type="module" src="/src/index.ts"></script>
+  </body>
+</html>

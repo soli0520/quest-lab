@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "starter": {
+    "id": "sandbox",
+    "version": "0.1.0"
+  },
+  "blocks": [
+    "kit",
+    "panel",
+    "room",
+    "props",
+    "motion",
+    "fx",
+    "held"
+  ]
+}
