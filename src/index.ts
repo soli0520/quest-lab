@@ -24,6 +24,9 @@ World.create(
     setupMicButton();
   }
   setupEnterButton(world);
+}).catch((error: unknown) => {
+  console.error(error);
+  document.getElementById('enter')!.textContent = '3D 화면을 시작할 수 없습니다';
 });
 
 /** 브라우저가 VR 버튼을 따로 띄우지 않아도 들어갈 수 있도록 페이지에 시작 버튼을 둔다. */
