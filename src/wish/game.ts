@@ -375,7 +375,9 @@ export function setupWishGame(world: World, onCost: (line: string) => void): Wis
   padRing.rotation.x = -Math.PI / 2;
   const padLabel = createSheet(0.24, 0.07, 'climb-label', 24);
   padLabel.mesh.position.set(0, 0.1, 0);
-  climbPad.add(padRing, padLabel.mesh);
+  // 고리 가운데를 가리켜도 눌리도록 안쪽을 반투명한 원판으로 채운다.
+  const padDisc = new Mesh(new CylinderGeometry(0.1, 0.1, 0.008, 32), new MeshStandardMaterial({ color: '#3ddc97', transparent: true, opacity: 0.35 }));
+  climbPad.add(padDisc, padRing, padLabel.mesh);
   climbPad.visible = false;
   add(climbPad);
   let climbing: Thing | null = null;
