@@ -9,11 +9,11 @@
     <link rel="icon" href="data:," />
     <title>Quest Lab</title>
     <style>
-      #enter { position: fixed; left: 50%; bottom: 8vh; transform: translateX(-50%); z-index: 10;
+      #enter { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); z-index: 10;
         padding: 20px 44px; border: 0; border-radius: 14px; background: #2f8cff; color: #fff;
         font: 700 24px/1.3 system-ui, sans-serif; cursor: pointer; }
       #enter:disabled { background: #465063; cursor: default; }
-      #mic { position: fixed; left: 50%; bottom: calc(8vh + 84px); transform: translateX(-50%); z-index: 10;
+      #mic { position: fixed; left: 50%; bottom: 168px; transform: translateX(-50%); z-index: 10;
         padding: 12px 24px; border: 0; border-radius: 12px; background: #2a2320; color: #fff;
         font: 600 17px/1.3 system-ui, sans-serif; cursor: pointer; }
       #enter[hidden], #mic[hidden], #mic.in-xr { display: none; }
@@ -24,11 +24,18 @@
       #wish-form input { flex: 1 1 260px; min-width: 0; padding: 11px 12px; border: 1px solid #cbbfa9; border-radius: 9px; font: inherit; font-size: 16px; }
       #wish-form button { padding: 11px 16px; border: 0; border-radius: 9px; background: #c2411c; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
       #wish-form button[value=question] { background: #1f6fb2; }
+      #games { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 10; display: flex; gap: 6px;
+        padding: 5px; border-radius: 12px; background: #2a2320e6; font: 600 15px/1.3 system-ui, sans-serif; white-space: nowrap; }
+      #games[hidden] { display: none; }
+      #games a { padding: 9px 14px; border-radius: 8px; color: #f3ece0; text-decoration: none; }
+      #games a[aria-current] { background: #f3ece0; color: #2a2320; }
+      #games a:focus-visible { outline: 3px solid #ffc23d; }
       #cost { flex-basis: 100%; font-variant-numeric: tabular-nums; }
     </style>
   </head>
   <body style="margin: 0">
     <div id="scene-container"></div>
+    <nav id="games" aria-label="게임 고르기"><a href="./">말 그대로 소원</a><a href="./?scene=echo">메아리 골짜기</a></nav>
     <form id="wish-form" hidden>
       <input id="wish-text" maxlength="200" autocomplete="off" aria-label="소원이나 질문" placeholder="모루에게 할 말" />
       <button type="submit" value="wish">소원 빌기</button>

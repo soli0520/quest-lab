@@ -16,10 +16,12 @@ World.create(
   projectOptions,
 ).then((world) => {
   registerBlocks(world);
-  // 기본은 소원 게임. ?scene=studio 는 NPC 작업실, ?scene=lab 은 여섯 가지 기능 테스트 방.
+  // 기본은 소원 게임. ?scene=echo 는 메아리 골짜기, ?scene=studio 는 NPC 작업실, ?scene=lab 은 여섯 가지 기능 테스트 방.
   const scene = new URLSearchParams(location.search).get('scene');
   if (scene === 'lab') {
     void import('./game.js').then(({ setupGame }) => setupGame(world));
+  } else if (scene === 'echo') {
+    void import('./echo/game.js').then(({ setupEchoGame }) => setupEchoMic(setupEchoGame(world)));
   } else if (scene === 'studio') {
     void import('./agent/studio.js').then(({ setupStudio }) => setupStudio(world));
     setupMicButton();
@@ -27,6 +29,7 @@ World.create(
     setupWishForm(world);
     setupMicButton();
   }
+  setupGameLinks(scene);
   setupEnterButton(world);
 }).catch((error: unknown) => {
   console.error(error);
@@ -44,6 +47,7 @@ async function setupEnterButton(world: World): Promise<void> {
   const inXR = (on: boolean) => {
     button.hidden = on;
     mic.classList.toggle('in-xr', on);
+    document.getElementById('games')!.hidden = on;
   };
   world.renderer.xr.addEventListener('sessionstart', () => inXR(true));
   world.renderer.xr.addEventListener('sessionend', () => inXR(false));
@@ -64,6 +68,29 @@ function setupWishForm(world: World): void {
   });
   world.renderer.xr.addEventListener('sessionstart', () => (form.hidden = true));
   world.renderer.xr.addEventListener('sessionend', () => (form.hidden = false));
+}
+
+/** 첫 페이지에서 게임을 고른다. */
+function setupGameLinks(scene: string | null): void {
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('#games a')) {
+    if (new URL(link.href).searchParams.get('scene') === scene) link.setAttribute('aria-current', 'page');
+  }
+}
+
+/** 메아리 골짜기에서 목소리도 쓰고 싶을 때만 마이크를 켠다. 소리의 크기만 재고 저장하거나 보내지 않는다. */
+function setupEchoMic(game: { useMic(stream: MediaStream): void }): void {
+  const mic = document.getElementById('mic') as HTMLButtonElement;
+  mic.hidden = false;
+  mic.textContent = '목소리도 쓰기 (마이크, 선택)';
+  mic.addEventListener('click', async () => {
+    try {
+      game.useMic(await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: false } }));
+      mic.textContent = '목소리 준비됨';
+      mic.disabled = true;
+    } catch {
+      mic.textContent = '마이크가 거부됨: 돌과 손뼉으로 할 수 있어요';
+    }
+  });
 }
 
 /** VR 안에서는 권한 창이 번거로우므로, 들어가기 전에 마이크를 허용받는다. */

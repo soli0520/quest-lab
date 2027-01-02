@@ -8,6 +8,7 @@
 import { defineComponents } from '@iwsdk/core';
 import { AgentState } from './agent/state.js';
 import { blockComponents } from './blocks/index.js';
+import { EchoGame } from './echo/state.js';
 import { WishGame } from './wish/state.js';
 
-export default defineComponents([...blockComponents, AgentState, WishGame]);
+export default defineComponents([...blockComponents, AgentState, WishGame, EchoGame]);
